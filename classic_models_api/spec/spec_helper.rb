@@ -2,6 +2,11 @@ require "simplecov"
 
 SimpleCov.start "rails" do
   add_filter "/spec/"
+
+  formatter SimpleCov::Formatter::MultiFormatter.new([
+    SimpleCov::Formatter::HTMLFormatter,
+    SimpleCov::Formatter::JSONFormatter
+  ])
 end
 
 RSpec.configure do |config|
