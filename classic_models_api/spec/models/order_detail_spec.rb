@@ -20,7 +20,7 @@ RSpec.describe OrderDetail, type: :model do
   end
   describe "primary key" do
     it "uses order_number and product_code as its primary key" do
-      expect(described_class.primary_key).to eq([:order_number, :product_code])
+      expect(described_class.primary_key).to eq(["order_number", "product_code"])
     end
   end
 end
