@@ -12,7 +12,7 @@ RSpec.describe Payment, type: :model do
   end
   describe "primary key" do
     it "uses customer_number and check_number as its primary key" do
-      expect(described_class.primary_key).to eq(["customer_number", "check_number"])
+      expect(described_class.primary_key).to eq([ "customer_number", "check_number" ])
     end
   end
 end
