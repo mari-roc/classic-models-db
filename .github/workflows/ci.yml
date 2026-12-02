@@ -100,4 +100,6 @@ jobs:
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
          
           # REDIS_URL: redis://localhost:6379/0
-        run: bundle exec rspec spec/models
+        run: 
+          bin/rails db:create
+          bundle exec rspec spec/models
