@@ -2,11 +2,12 @@ require "rails_helper"
 
 RSpec.describe Employee, type: :model do
   describe "associations" do
-    it "belongs to a office" do
+    it "belongs to an office" do
       association = described_class.reflect_on_association(:office)
 
       expect(association.macro).to eq(:belongs_to)
       expect(association.options[:class_name]).to eq("Office")
+      expect(association.options[:optional]).to be(true)
       expect(association.options[:foreign_key]).to eq(:office_code)
     end
 
