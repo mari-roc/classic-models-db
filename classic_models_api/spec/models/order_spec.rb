@@ -17,7 +17,7 @@ RSpec.describe Order, type: :model do
       expect(association.options[:class_name]).to eq("OrderDetail")
       expect(association.options[:foreign_key]).to eq(:order_number)
     end
-
+  end
   describe "primary key" do
     it "uses order_number as its primary key" do
       expect(described_class.primary_key).to eq("order_number")
