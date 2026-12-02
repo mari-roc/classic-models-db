@@ -7,7 +7,6 @@ RSpec.describe Employee, type: :model do
 
       expect(association.macro).to eq(:belongs_to)
       expect(association.options[:class_name]).to eq("Office")
-      expect(association.options[:optional]).to be(true)
       expect(association.options[:foreign_key]).to eq(:office_code)
     end
 
@@ -16,6 +15,7 @@ RSpec.describe Employee, type: :model do
 
       expect(association.macro).to eq(:belongs_to)
       expect(association.options[:class_name]).to eq("Employee")
+      expect(association.options[:optional]).to be(true)
       expect(association.options[:foreign_key]).to eq(:reports_to)
     end
 
