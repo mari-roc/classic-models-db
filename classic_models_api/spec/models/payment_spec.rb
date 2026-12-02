@@ -9,7 +9,7 @@ RSpec.describe Payment, type: :model do
       expect(association.options[:class_name]).to eq("Customer")
       expect(association.options[:foreign_key]).to eq(:customer_number)
     end
-
+  end
   describe "primary key" do
     it "uses customer_number and check_number as its primary key" do
       expect(described_class.primary_key).to eq(["customer_number", "check_number"])
