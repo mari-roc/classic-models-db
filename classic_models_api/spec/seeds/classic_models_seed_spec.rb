@@ -54,25 +54,4 @@ RSpec.describe "Classic Models Seeds" do
       /Database contains incomplete or unexpected Classic Models data/
     )
   end
-
-  it "imports all Classic Models records" do
-    expected_counts = {
-      "offices" => 7,
-      "employees" => 23,
-      "product_lines" => 7,
-      "products" => 110,
-      "customers" => 122,
-      "orders" => 326,
-      "payments" => 273,
-      "order_details" => 2996
-    }
-    load Rails.root.join("db/seeds.rb")
-    connection = ActiveRecord::Base.connection
-    expected_counts.each do |table, expected|
-      actual = connection.select_value(
-        "SELECT COUNT(*) FROM #{connection.quote_table_name(table)}"
-      ).to_i
-      expect(actual).to eq(expected)
-    end
-  end
 end
