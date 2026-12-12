@@ -307,6 +307,10 @@ insert  into employees (employee_number, last_name, first_name, extension, email
 
 (1702,'Gerard','Martin','x2312','mgerard@classicmodelcars.com','4',1102,'Sales Rep');
 
+SELECT setval(
+  pg_get_serial_sequence('employees', 'employee_number'),
+  (SELECT MAX(employee_number) FROM employees)
+);
 
 insert  into customers (customer_number, customer_name, contact_last_name, contact_first_name, phone, address_line_1, address_line_2, city, state, postal_code, country, sales_rep_employee_number, credit_limit) values 
 
@@ -554,6 +558,10 @@ insert  into customers (customer_number, customer_name, contact_last_name, conta
 
 (496,'Kelly''s Gift Shop','Snowden','Tony','+64 9 5555500','Arenales 1938 3''A''',NULL,'Auckland  ',NULL,NULL,'New Zealand',1612,'110000.00');
 
+SELECT setval(
+  pg_get_serial_sequence('customers', 'customer_number'),
+  (SELECT MAX(customer_number) FROM customers)
+);
 
 insert  into orders (order_number, order_date, required_date, shipped_date, status, comments, customer_number) values 
 
@@ -1208,6 +1216,11 @@ insert  into orders (order_number, order_date, required_date, shipped_date, stat
 (10424,'2005-05-31','2005-06-08',NULL,'In Process',NULL,141),
 
 (10425,'2005-05-31','2005-06-07',NULL,'In Process',NULL,119);
+
+SELECT setval(
+  pg_get_serial_sequence('orders', 'order_number'),
+  (SELECT MAX(order_number) FROM orders)
+);
 
 insert  into payments (customer_number, check_number, payment_date, amount) values 
 
