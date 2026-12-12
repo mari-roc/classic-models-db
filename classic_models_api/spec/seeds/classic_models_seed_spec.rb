@@ -45,7 +45,7 @@ RSpec.describe "Classic Models Seeds" do
     expect {
       connection = ActiveRecord::Base.connection
       connection.execute(<<~SQL)
-        insert  into offices (office_code,city,phone,address_line_1,state,country,postal_code,territory) 
+        insert  into offices (office_code,city,phone,address_line_1,state,country,postal_code,territory)#{' '}
         values ('Test','Test City','+1 111 111 111','Test street','Test','test','11111','NA')
       SQL
       load Rails.root.join("db/seeds.rb")
@@ -55,4 +55,24 @@ RSpec.describe "Classic Models Seeds" do
     )
   end
 
+  it "imports all Classic Models records" do
+    expected_counts = {
+      "offices" => 7,
+      "employees" => 23,
+      "product_lines" => 7,
+      "products" => 110,
+      "customers" => 122,
+      "orders" => 326,
+      "payments" => 273,
+      "order_details" => 2996
+    }
+    load Rails.root.join("db/seeds.rb")
+    connection = ActiveRecord::Base.connection
+    expected_counts.each do |table, expected|
+      actual = connection.select_value(
+        "SELECT COUNT(*) FROM #{connection.quote_table_name(table)}"
+      ).to_i
+      expect(actual).to eq(expected)
+    end
+  end
 end

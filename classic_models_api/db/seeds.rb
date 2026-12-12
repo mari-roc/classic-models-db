@@ -16,7 +16,7 @@ counts = expected_counts.keys.to_h do |table|
     "SELECT COUNT(*) FROM #{connection.quote_table_name(table)}"
   ).to_i
 
-  [table, count]
+  [ table, count ]
 end
 
 if counts == expected_counts
@@ -40,4 +40,3 @@ elsif counts.values.all?(&:zero?)
 else
   raise "Database contains incomplete or unexpected Classic Models data. Seeds aborted."
 end
-
