@@ -54,4 +54,47 @@ RSpec.describe "Classic Models Seeds" do
       /Database contains incomplete or unexpected Classic Models data/
     )
   end
+
+  it "generates new IDs after importing seeds" do
+  load Rails.root.join("db/seeds.rb")
+
+  last_employee_number = Employee.maximum(:employee_number)
+  last_customer_number = Customer.maximum(:customer_number)
+  last_order_number = Order.maximum(:order_number)
+
+  employee = Employee.create!(
+    last_name: "Test",
+    first_name: "Sequence",
+    extension: "x1234",
+    email: "sequence@test.com",
+    office_code: Office.first.office_code,
+    reports_to: nil,
+    job_title: "Test"
+  )
+
+  customer = Customer.create!(
+    customer_name: "Sequence Test",
+    contact_last_name: "Test",
+    contact_first_name: "Sequence",
+    phone: "123456789",
+    address_line_1: "Test Street",
+    city: "São Paulo",
+    state: "SP",
+    postal_code: "00000-000",
+    country: "Brazil",
+    sales_rep_employee_number: employee.employee_number,
+    credit_limit: 1000
+  )
+
+  order = Order.create!(
+    order_date: Date.current,
+    required_date: Date.current + 7.days,
+    status: "In Process",
+    customer_number: customer.customer_number
+  )
+
+  expect(employee.employee_number).to be > last_employee_number
+  expect(customer.customer_number).to be > last_customer_number
+  expect(order.order_number).to be > last_order_number
+  end
 end
