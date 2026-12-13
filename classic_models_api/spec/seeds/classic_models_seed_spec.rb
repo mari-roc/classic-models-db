@@ -33,7 +33,7 @@ RSpec.describe "Classic Models Seeds" do
   end
 
   it "skips import when database is already populated" do
-      load Rails.root.join("db/seeds.rb")
+  load Rails.root.join("db/seeds.rb")
   expect {
       load Rails.root.join("db/seeds.rb")
   }.to output(
