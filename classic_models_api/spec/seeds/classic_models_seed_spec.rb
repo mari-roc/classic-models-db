@@ -45,7 +45,7 @@ RSpec.describe "Classic Models Seeds" do
     expect {
       connection = ActiveRecord::Base.connection
       connection.execute(<<~SQL)
-        insert  into offices (office_code,city,phone,address_line_1,state,country,postal_code,territory)#{' '}
+        insert into offices (office_code,city,phone,address_line_1,state,country,postal_code,territory)
         values ('Test','Test City','+1 111 111 111','Test street','Test','test','11111','NA')
       SQL
       load Rails.root.join("db/seeds.rb")
